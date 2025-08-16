@@ -1,0 +1,744 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biology/Chemistry Lab Safety – Interactive Tutorial</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#141a32;
+      --muted:#9bb0ff;
+      --text:#e9edff;
+      --accent:#6be675;
+      --accent2:#6bd1e6;
+      --warn:#ffb84d;
+      --danger:#ff6666;
+      --ok:#66ffcc;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 100% -20%, #1b2450 0%, rgba(27,36,80,0) 60%),
+        radial-gradient(1000px 600px at -10% 120%, #1a2c3f 0%, rgba(26,44,63,0) 60%),
+        var(--bg);
+      line-height:1.4;
+    }
+    header{
+      position:sticky; top:0; z-index:10;
+      background:linear-gradient(180deg, rgba(20,26,50,0.95), rgba(20,26,50,0.75));
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+    .wrap{max-width:1000px; margin:0 auto; padding:0 16px}
+    .nav{display:flex; align-items:center; gap:12px; padding:12px 0; flex-wrap:wrap}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:800}
+    .logo{width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background:conic-gradient(from 200deg, #6be675, #6bd1e6, #9bb0ff, #6be675); color:#00140a; font-weight:900}
+    .spacer{flex:1}
+    .progress{display:flex; gap:10px; align-items:center; min-width:200px}
+    .bar{position:relative; height:8px; flex:1; background:rgba(255,255,255,0.08); border-radius:99px; overflow:hidden}
+    .bar i{position:absolute; inset:0 auto 0 0; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent2))}
+    .pct{color:var(--muted); font-weight:700; font-variant-numeric:tabular-nums}
+    main{padding:24px 0 80px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:18px; box-shadow:0 10px 40px rgba(0,0,0,0.35)}
+    .stage{display:grid; gap:16px}
+    @media (min-width:720px){.stage{grid-template-columns:1.1fr .9fr}}
+    h1{margin:.2em 0 .4em; font-size:1.6rem}
+    h2{margin:.2em 0 .4em; font-size:1.25rem; color:var(--muted)}
+    p{margin:.4em 0}
+    ul{margin:.5em 0 .5em 1.2em}
+    li{margin:.25em 0}
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; font-size:.8rem; background:rgba(107,214,230,0.12); color:var(--muted); border:1px solid rgba(255,255,255,0.08)}
+    .panel{background:var(--panel); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:16px}
+    .hero{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+    .cta{display:flex; gap:8px; flex-wrap:wrap}
+    button{-webkit-tap-highlight-color:transparent; appearance:none; border:none; cursor:pointer; background:linear-gradient(180deg, #79f08a, #3fca89); color:#062012; padding:10px 14px; border-radius:12px; font-weight:800; box-shadow:0 6px 18px rgba(121,240,138,.25)}
+    button.secondary{background:linear-gradient(180deg, #6bd1e6, #3ca6c4); color:#06161d; box-shadow:0 6px 18px rgba(107,209,230,.25)}
+    button.ghost{background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.12); box-shadow:none}
+    .navtabs{display:flex; gap:8px; flex-wrap:wrap; margin:.2rem 0 .6rem}
+    .navtabs button{padding:8px 12px; border-radius:10px; font-weight:700; font-size:.95rem; background:rgba(255,255,255,0.04); color:var(--text); border:1px solid rgba(255,255,255,0.08)}
+    .navtabs button.active{background:linear-gradient(180deg, #6be675, #3fca89); color:#072013; border-color:transparent; box-shadow:0 6px 18px rgba(121,240,138,.25)}
+    .slide{display:none; animation:.35s fade ease}
+    .slide.active{display:block}
+    @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+    .callout{border-left:4px solid var(--accent2); padding:10px 12px; background:rgba(107,209,230,0.08); border-radius:8px; margin:.6em 0}
+    .callout.warn{border-left-color:var(--warn); background:rgba(255,184,77,0.08)}
+    .callout.danger{border-left-color:var(--danger); background:rgba(255,102,102,0.08)}
+    .q{margin:.6rem 0; padding:.6rem .6rem .2rem; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08)}
+    .q h4{margin:0 0 .4rem; font-size:1rem}
+    .choices{display:grid; gap:6px}
+    .choice{display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.02)}
+    .choice input{margin-top:2px}
+    .feedback{margin:.4rem 0 .1rem; font-weight:700; display:none}
+    .feedback.ok{color:var(--ok)}
+    .feedback.no{color:var(--danger)}
+    .quiz-controls{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .grid-2{display:grid; gap:12px}
+    @media (min-width:720px){.grid-2{grid-template-columns:1fr 1fr}}
+    footer{color:var(--muted); text-align:center; padding:30px 0 60px}
+    .kbd{border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); border-bottom-width:3px; padding:2px 6px; border-radius:6px; font-weight:700; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+    .pager{display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:10px}
+    .page-info{color:var(--muted); font-weight:700}
+    .screen{display:none}
+    .screen.active{display:block}
+    .celebrate{
+      border:1px solid rgba(255,255,255,0.12);
+      background:linear-gradient(180deg, rgba(107,230,117,0.12), rgba(107,209,230,0.12));
+      border-radius:14px; padding:16px; margin-top:14px;
+    }
+    .encourage{
+      border:1px solid rgba(255,255,255,0.12);
+      background:linear-gradient(180deg, rgba(255,184,77,0.12), rgba(255,102,102,0.10));
+      border-radius:14px; padding:16px; margin-top:14px;
+    }
+    @media (max-width:420px){h1{font-size:1.3rem}.logo{width:32px; height:32px}.nav{gap:8px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">LS</div>
+          <div>
+            <div>Lab Safety Tutor</div>
+            <div class="pill">Biology/Chemistry • Room 312 • UNM-LA</div>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <div class="progress" aria-label="Progress">
+          <div class="bar" aria-hidden="true"><i id="progressFill"></i></div>
+          <div class="pct" id="progressPct">0%</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Screen 1: Welcome -->
+    <section id="welcomeScreen" class="screen active">
+      <section class="card">
+        <div class="hero">
+          <div style="flex:1; min-width:240px">
+            <h1>Welcome to the Lab Safety Adventure</h1>
+            <p>Master essential Biology/Chemistry lab rules through short, page-by-page lessons with quick checks and a final Practice Quiz. Earn 80%+ to finish strong.</p>
+            <div class="cta">
+              <button id="startBtn">Start Tutorial</button>
+              <button class="secondary" id="resumeBtn" style="display:none">Resume</button>
+            </div>
+          </div>
+          <div style="flex:1; min-width:240px">
+            <div class="panel">
+              <h2>What you'll learn</h2>
+              <ul>
+                <li>Locations and use of safety gear (SDS, eyewash, shower, fume hood).</li>
+                <li>Fire response with RACE and PASS.</li>
+                <li>PPE and dress code.</li>
+                <li>Do/Do-not rules, spills, glass, waste, electricity.</li>
+                <li>Evacuation routes and gathering points for Room 312.</li>
+              </ul>
+              <div class="callout"><strong>Tip:</strong> Take a short "safety walk" to locate exits, SDS, eyewash, shower, and extinguishers.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Screen 2: Menu + Slides -->
+    <section id="menuScreen" class="screen">
+      <section class="card">
+        <h2>Select a page to begin</h2>
+        <div class="navtabs" id="menuTabs"></div>
+        <div class="pager" style="margin-top:0">
+          <button id="backToWelcome" class="ghost">← Back to Welcome</button>
+          <span class="pill">Tip: Use ← → keys or tap Next</span>
+          <button id="goToFirst" class="secondary">Go to Page 1 →</button>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px">
+        <div id="slides"></div>
+        <div class="pager">
+          <button id="prevBtn" class="ghost" disabled="">← Back</button>
+          <div class="page-info" id="pageInfo">Page 1 of 10</div>
+          <button id="nextBtn">Next →</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Screen 3: Practice Quiz -->
+    <section id="quizScreen" class="screen">
+      <section class="card" style="margin-top:16px">
+        <h2>Practice Quiz: 10 Questions</h2>
+        <p>Score 80% or higher to complete the tutorial.</p>
+        <div id="quiz"></div>
+        <div class="quiz-controls">
+          <button id="submitQuiz">Submit Practice Quiz</button>
+          <button class="ghost" id="retryQuiz" style="display:none">Retry</button>
+          <span id="quizScore" class="pill" style="display:none"></span>
+        </div>
+
+        <!-- Outcome panels -->
+        <div id="celebration" class="celebrate" style="display:none">
+          <h3>Congratulations! You’re officially a Lab Safety Sidekick 🧪🛡️</h3>
+          <p>You scored 80% or higher—nice work. Think like a scientist, act like a safety officer.</p>
+          <p><strong>Fun fact:</strong> The “acid to water” rule isn’t just a rhyme—adding water to concentrated acid can superheat the surface and cause a tiny steam explosion. Always add acid to water, slowly, with stirring.</p>
+          <div class="callout warn" style="margin-top:10px">
+            Reminder: Please sign the UNM-LA Student Lab Safety Agreement posted on Canvas.
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
+            <button id="reviewLessons" class="ghost">Review Lessons</button>
+            <button id="retakeQuiz" class="secondary">Retake Practice Quiz</button>
+          </div>
+        </div>
+
+        <div id="encouragement" class="encourage" style="display:none">
+          <h3>Keep going—you’re close!</h3>
+          <p>You scored below 80%. Review tricky pages and try the Practice Quiz again. You’ve got this.</p>
+          <div class="callout" style="margin-top:10px">
+            Tip: Revisit PASS and eyewash/shower timing—they’re common misses.
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
+            <button id="reviewFromEncourage" class="ghost">Review Lessons</button>
+            <button id="retakeFromEncourage" class="secondary">Retake Practice Quiz</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <p>Pro tip: Press <span class="kbd">←</span> and <span class="kbd">→</span> to navigate pages. Your progress is saved in your browser.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Content
+    const PAGE_CONTENT = [
+      { title: "Getting Started", html:
+        '<h2>Medical Conditions & Preparedness</h2>'+
+        '<p>Tell your instructor about any medical issues that could affect lab safety (allergies, pregnancy, diabetes, respiratory conditions, color blindness, or other special needs).</p>'+
+        '<div class="callout"><strong>Why?</strong> Your instructor can adapt procedures or PPE so you can work safely.</div>'+
+        '<div class="q"><h4>Quick check</h4><div class="choices">'+
+          '<label class="choice"><input type="radio" name="q0" value="b"> Inform the instructor about relevant medical conditions before lab work.</label>'+
+          '<label class="choice"><input type="radio" name="q0" value="a"> Only inform after an accident has occurred.</label>'+
+        '</div><div class="feedback" data-for="q0"></div></div>',
+        answer: "b"
+      },
+      { title: "Know Your Safety Gear", html:
+        '<h2>Find it before you need it</h2>'+
+        '<ul>'+
+          '<li><strong>Classroom exits:</strong> Know every exit, where it leads, and which is closest to you.</li>'+
+          '<li><strong>First aid kit:</strong> For minor issues. For serious emergencies, call <strong>9-911</strong> on the storeroom phone.</li>'+
+          '<li><strong>SDS (Safety Data Sheets):</strong> Yellow binders on the back counter—alphabetical by chemical—list hazards and handling/storage precautions.</li>'+
+        '</ul>'+
+        '<div class="callout"><strong>Pro tip:</strong> Take a short safety walk to locate exits, SDS, eyewash, shower, and extinguishers.</div>'+
+        '<div class="q"><h4>Quick check</h4><div class="choices">'+
+          '<label class="choice"><input type="radio" name="q1" value="a"> SDS binders are pink and kept in the office.</label>'+
+          '<label class="choice"><input type="radio" name="q1" value="b"> SDS are in yellow binders along the back wall, alphabetized by chemical.</label>'+
+        '</div><div class="feedback" data-for="q1"></div></div>',
+        answer: "b"
+      },
+      { title: "Fire Response: RACE & PASS", html:
+        '<h2>RACE plan</h2>'+
+        '<ul>'+
+          '<li><strong>R</strong>escue people in the area (only if trained and safe).</li>'+
+          '<li><strong>A</strong>lert others and call <strong>911</strong> (no pull-alarm in this building).</li>'+
+          '<li><strong>C</strong>ontain by closing doors.</li>'+
+          '<li><strong>E</strong>xtinguish small fires if trained; Evacuate if needed.</li>'+
+        '</ul>'+
+        '<p><strong>Evacuation assembly for Room 312:</strong> the small lot north of Building 1 and Sullivan Field Parking lot south of UNM-LA.</p>'+
+        '<h2>PASS (for extinguishers)</h2>'+
+        '<ol>'+
+          '<li><strong>P</strong>ull the pin.</li>'+
+          '<li><strong>A</strong>im low at the base.</li>'+
+          '<li><strong>S</strong>queeze the handle.</li>'+
+          '<li><strong>S</strong>weep side to side.</li>'+
+        '</ol>'+
+        '<div class="q"><h4>Quick check</h4><div class="choices">'+
+          '<label class="choice"><input type="radio" name="q2" value="b"> Pull → Aim → Squeeze → Sweep</label>'+
+          '<label class="choice"><input type="radio" name="q2" value="a"> Aim → Pull → Sweep → Squeeze</label>'+
+        '</div><div class="feedback" data-for="q2"></div></div>',
+        answer: "b"
+      },
+      { title: "Fume Hood, Eyewash, & Shower", html:
+        '<h2>Fume hood</h2>'+
+        '<ul>'+
+          '<li>Use for flammables or chemicals that release toxic/irritating gases.</li>'+
+          '<li>The fan vents gases; the sash provides a barrier.</li>'+
+          '<li>Do not switch on/off without instructor approval.</li>'+
+        '</ul>'+
+        '<h2>Eyewash</h2>'+
+        '<ul>'+
+          '<li>Flush eyes for <strong>at least 15 minutes</strong>; hold lids open.</li>'+
+          '<li>Sprayers can rinse small skin exposures.</li>'+
+        '</ul>'+
+        '<h2>Safety shower</h2>'+
+        '<ul>'+
+          '<li>For large corrosive spills on you: remove affected clothing and rinse for <strong>15 minutes</strong>.</li>'+
+          '<li>Others should evacuate during use.</li>'+
+        '</ul>'+
+        '<div class="q"><h4>Quick check</h4><div class="choices">'+
+          '<label class="choice"><input type="radio" name="q3" value="a"> Eyewash duration is at least 15 minutes.</label>'+
+          '<label class="choice"><input type="radio" name="q3" value="b"> Eyewash duration is 30 seconds.</label>'+
+        '</div><div class="feedback" data-for="q3"></div></div>',
+        answer: "a"
+      },
+      { title: "PPE & Dress Code", html:
+        '<h2>Personal Protective Equipment</h2>'+
+        '<ul>'+
+          '<li>Safety glasses/goggles required when handling chemicals (besides water/sugar) or as instructed.</li>'+
+          '<li>Lab coats/aprons and nitrile gloves are available—use as advised.</li>'+
+        '</ul>'+
+        '<h2>Clothing & hair</h2>'+
+        '<ul>'+
+          '<li>Wear shoes that fully cover feet. <strong>No</strong> open-toe shoes, sandals, Crocs, high heels, or bare feet.</li>'+
+          '<li>Confine long hair and loose clothing; avoid dangling jewelry.</li>'+
+        '</ul>'+
+        '<div class="q"><h4>Quick check</h4><div class="choices">'+
+          '<label class="choice"><input type="radio" name="q4" value="a"> Open-toe shoes are allowed if you are careful.</label>'+
+          '<label class="choice"><input type="radio" name="q4" value="b"> Shoes must cover the feet; open-toe footwear is not allowed.</label>'+
+        '</div><div class="feedback" data-for="q4"></div></div>',
+        answer: "b"
+      },
+      { title: "Hygiene & Contamination", html:
+        '<h2>Hygiene rules</h2>'+
+        '<ul>'+
+          '<li>No eating, drinking, smoking, or cosmetics in lab.</li>'+
+          '<li>Keep beverages, snacks, and phones off benches—store in designated areas/backpack.</li>'+
+          '<li>Cover cuts with sterile, waterproof bandages before lab.</li>'+
+          '<li><strong>Always wash your hands</strong> at the end of lab and after glove removal.</li>'+
+        '</ul>'+
+        '<div class="q"><h4>Quick check</h4><div class="choices">'+
+          '<label class="choice"><input type="radio" name="q5" value="b"> Wash hands immediately after removing gloves.</label>'+
+          '<label class="choice"><input type="radio" name="q5" value="a"> Handwashing can wait until the next day.</label>'+
+        '</div><div class="feedback" data-for="q5"></div></div>',
+        answer: "b"
+      },
+      { title: "Spills, Exposure, & Glass", html:
+        '<h2>Spills & exposures</h2>'+
+        '<ul>'+
+          '<li>Report spills immediately; instructor will assist cleanup.</li>'+
+          '<li>Rinse exposed skin right away (sink for small amounts, eyewash sprayer for larger skin areas, safety shower for large corrosive spills).</li>'+
+        '</ul>'+
+        '<h2>Glassware</h2>'+
+        '<ul>'+
+          '<li>Report broken/cracked glassware; never pick up with fingers—use brush and dustpan.</li>'+
+          '<li>Discard glass in the <strong>designated glass disposal box</strong>.</li>'+
+        '</ul>'+
+        '<div class="q"><h4>Quick check</h4><div class="choices">'+
+          '<label class="choice"><input type="radio" name="q6" value="a"> Broken glass goes in regular trash.</label>'+
+          '<label class="choice"><input type="radio" name="q6" value="b"> Broken glass goes in the designated glass disposal box.</label>'+
+        '</div><div class="feedback" data-for="q6"></div></div>',
+        answer: "b"
+      },
+      { title: "Chemical Handling & Stock Solutions", html:
+        '<h2>Handling guidelines</h2>'+
+        '<ul>'+
+          '<li>Handle all chemicals with caution—avoid contact with hands, face, eyes, or mouth.</li>'+
+          '<li>Never pour excess reagent back into stock bottles—dispose as instructed.</li>'+
+          '<li>Leave stock solutions in the fume hood or instructor bench; do not take them to your bench.</li>'+
+          '<li><strong>Acid to water</strong>: slowly add acid to water with stirring (preferably in the fume hood). Never add water to acid.</li>'+
+        '</ul>'+
+        '<div class="q"><h4>Quick check</h4><div class="choices">'+
+          '<label class="choice"><input type="radio" name="q7" value="b"> Slowly add acid to water with stirring.</label>'+
+          '<label class="choice"><input type="radio" name="q7" value="a"> Add water directly to concentrated acid.</label>'+
+        '</div><div class="feedback" data-for="q7"></div></div>',
+        answer: "b"
+      },
+      { title: "Equipment, Heat, & Electricity", html:
+        '<h2>Equipment use</h2>'+
+        '<ul>'+
+          '<li>Do not use laboratory equipment without instruction; ask for help if unsure.</li>'+
+          '<li>Never use mouth suction on pipets—use mechanical devices.</li>'+
+        '</ul>'+
+        '<h2>Heat safety</h2>'+
+        '<ul>'+
+          '<li>Never leave heat sources unattended; assume hot plates are hot even when off.</li>'+
+          '<li>Keep combustibles away from flames/heat; point heated test tubes away from people.</li>'+
+        '</ul>'+
+        '<h2>Electrical safety</h2>'+
+        '<ul>'+
+          '<li>Inspect for frayed/damaged cords and plugs; report issues.</li>'+
+          '<li>Do not handle equipment with wet hands/feet or allow liquids near cords.</li>'+
+        '</ul>'+
+        '<div class="q"><h4>Quick check</h4><div class="choices">'+
+          '<label class="choice"><input type="radio" name="q8" value="a"> It is fine to handle electrical equipment with wet hands.</label>'+
+          '<label class="choice"><input type="radio" name="q8" value="b"> Avoid handling electrical equipment with wet hands and check cords first.</label>'+
+        '</div><div class="feedback" data-for="q8"></div></div>',
+        answer: "b"
+      },
+      { title: "Behavior & Supervision", html:
+        '<h2>Professional conduct</h2>'+
+        '<ul>'+
+          '<li>No horseplay, roughhousing, or disruptive behavior.</li>'+
+          '<li>Do not work without supervision; no unauthorized experiments.</li>'+
+          '<li>Cell phones should be silenced; take calls/texts outside the lab.</li>'+
+        '</ul>'+
+        '<div class="callout warn"><strong>Leave the lab better</strong> than you found it: clean equipment, dispose of waste correctly, and wipe/dry your bench before leaving.</div>'+
+        '<div class="q"><h4>Quick check</h4><div class="choices">'+
+          '<label class="choice"><input type="radio" name="q9" value="b"> Do not perform unauthorized experiments and do not work without supervision.</label>'+
+          '<label class="choice"><input type="radio" name="q9" value="a"> It is okay to try new experiments as long as you are careful.</label>'+
+        '</div><div class="feedback" data-for="q9"></div></div>',
+        answer: "b"
+      }
+    ];
+
+    const QUIZ = [
+      { q: "Where are the Safety Data Sheets (SDS) located for this lab?", choices: [
+        "In yellow binders along the back wall, organized alphabetically",
+        "Online only; none are in the lab",
+        "In the instructor's office, not accessible to students",
+        "Behind the fume hood sash"
+      ], a: 0 },
+      { q: "According to RACE, what is the first action if you discover a fire (and it's safe and you are trained)?", choices: [
+        "Contain the fire by closing doors", "Rescue people in the area", "Evacuate the classroom immediately", "Extinguish the fire"
+      ], a: 1 },
+      { q: "What is the correct PASS sequence for using a fire extinguisher?", choices: [
+        "Aim, Pull, Sweep, Squeeze", "Pull, Aim, Squeeze, Sweep", "Squeeze, Pull, Aim, Sweep", "Pull, Sweep, Aim, Squeeze"
+      ], a: 1 },
+      { q: "How long should you flush eyes at an eyewash station after chemical exposure?", choices: [
+        "30 seconds", "2 minutes", "5 minutes", "At least 15 minutes"
+      ], a: 3 },
+      { q: "Which footwear is acceptable in lab?", choices: [
+        "Sandals with socks", "Crocs with heel strap", "Closed-toe shoes that fully cover feet", "High heels"
+      ], a: 2 },
+      { q: "If you spill a large amount of corrosive chemical on yourself, you should:", choices: [
+        "Wipe it with paper towels", "Remove affected clothing and use the safety shower for at least 15 minutes", "Wait for the instructor before doing anything", "Rinse for 30 seconds in the sink"
+      ], a: 1 },
+      { q: "What should you do with excess reagent after measuring?", choices: [
+        "Pour it back into the stock bottle", "Dispose of it as directed; never return it to stock", "Evaporate it on a hot plate", "Store it at your bench for later"
+      ], a: 1 },
+      { q: "When diluting a concentrated acid, you should:", choices: [
+        "Add water directly to the acid", "Add acid to water slowly with stirring, preferably in a fume hood", "Heat the water first, then add acid", "Add both simultaneously"
+      ], a: 1 },
+      { q: "Where should broken glass be discarded?", choices: [
+        "Regular trash can", "Recycling bin", "Designated glass disposal box", "Sharps container for needles only"
+      ], a: 2 },
+      { q: "Which statement about cell phones is correct?", choices: [
+        "They may be placed on benches if in airplane mode", "They should be silenced and kept off benches; take calls/texts outside", "They are allowed during experiments for quick photos", "They are required for timing experiments"
+      ], a: 1 }
+    ];
+
+    // State
+    const state = { current: 0, answers: {}, quizAnswers: Array(QUIZ.length).fill(null) };
+
+    // DOM
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const menuScreen = document.getElementById('menuScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const menuTabs = document.getElementById('menuTabs');
+    const slidesEl = document.getElementById('slides');
+    const startBtn = document.getElementById('startBtn');
+    const resumeBtn = document.getElementById('resumeBtn');
+    const backToWelcomeBtn = document.getElementById('backToWelcome');
+    const goToFirstBtn = document.getElementById('goToFirst');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageInfo = document.getElementById('pageInfo');
+    const progressFill = document.getElementById('progressFill');
+    const progressPct = document.getElementById('progressPct');
+    const quizEl = document.getElementById('quiz');
+    const submitQuizBtn = document.getElementById('submitQuiz');
+    const retryQuizBtn = document.getElementById('retryQuiz');
+    const quizScoreEl = document.getElementById('quizScore');
+    const celebration = document.getElementById('celebration');
+    const encouragement = document.getElementById('encouragement');
+    const reviewLessonsBtn = document.getElementById('reviewLessons');
+    const retakeQuizBtn = document.getElementById('retakeQuiz');
+    const reviewFromEncourageBtn = document.getElementById('reviewFromEncourage');
+    const retakeFromEncourageBtn = document.getElementById('retakeFromEncourage');
+
+    // Screens
+    function showScreen(which){
+      [welcomeScreen, menuScreen, quizScreen].forEach(s=>s.classList.remove('active'));
+      which.classList.add('active');
+    }
+
+    // Build Menu and Slides
+    function buildMenu(){
+      menuTabs.innerHTML = '';
+      PAGE_CONTENT.forEach((p, idx)=>{
+        const b = document.createElement('button');
+        b.textContent = (idx+1)+'. '+p.title;
+        b.addEventListener('click', ()=>{ goTo(idx); });
+        menuTabs.appendChild(b);
+      });
+    }
+
+    function buildSlides(){
+      slidesEl.innerHTML = '';
+      PAGE_CONTENT.forEach((p, idx)=>{
+        const s = document.createElement('div');
+        s.className = 'slide';
+        s.setAttribute('data-index', String(idx));
+        s.innerHTML = p.html;
+        slidesEl.appendChild(s);
+      });
+      wireQuickChecks();
+      updateActive();
+    }
+
+    function wireQuickChecks(){
+      PAGE_CONTENT.forEach((p, i)=>{
+        const name = 'q'+i;
+        const inputs = slidesEl.querySelectorAll('input[name="'+name+'"]');
+        inputs.forEach(inp=>{
+          inp.addEventListener('change', ()=>{
+            state.answers[name] = inp.value;
+            const fb = slidesEl.querySelector('.feedback[data-for="'+name+'"]');
+            if(fb){
+              fb.style.display = 'block';
+              if(inp.value === p.answer){
+                fb.textContent = 'Correct! ✔';
+                fb.className = 'feedback ok';
+                setTimeout(()=>{
+                  if(i < PAGE_CONTENT.length-1){
+                    goTo(i+1);
+                  } else {
+                    goToPracticeQuiz();
+                  }
+                  updateProgress();
+                  saveState();
+                }, 450);
+              } else {
+                fb.textContent = 'Try again.';
+                fb.className = 'feedback no';
+              }
+            }
+            updateProgress();
+            saveState();
+          });
+        });
+      });
+    }
+
+    function goTo(idx){
+      state.current = Math.max(0, Math.min(PAGE_CONTENT.length-1, idx));
+      updateActive();
+      saveState();
+    }
+
+    function updateActive(){
+      const slides = Array.from(slidesEl.children);
+      slides.forEach((el, i)=> el.classList.toggle('active', i === state.current));
+
+      prevBtn.disabled = state.current === 0;
+      nextBtn.disabled = false; // On last page Next opens quiz
+      pageInfo.textContent = 'Page ' + (state.current + 1) + ' of ' + PAGE_CONTENT.length;
+
+      updateProgress();
+      resumeBtn.style.display = (state.current>0 || Object.keys(state.answers).length>0) ? 'inline-flex' : 'none';
+    }
+
+    function updateProgress(){
+      let correct = 0;
+      for(let i=0;i<PAGE_CONTENT.length;i++){
+        if(state.answers['q'+i] === PAGE_CONTENT[i].answer){ correct++; }
+      }
+      const pct = Math.round(100 * correct / PAGE_CONTENT.length);
+      progressFill.style.width = pct + '%';
+      progressPct.textContent = pct + '%';
+    }
+
+    function saveState(){
+      try{ localStorage.setItem('labSafetyState', JSON.stringify(state)); }catch(e){}
+    }
+    function loadState(){
+      try{
+        const raw = localStorage.getItem('labSafetyState');
+        if(!raw) return;
+        const data = JSON.parse(raw);
+        if(data){
+          if(typeof data.current === 'number') state.current = data.current;
+          if(data.answers) state.answers = data.answers;
+          if(Array.isArray(data.quizAnswers) && data.quizAnswers.length === QUIZ.length){
+            state.quizAnswers = data.quizAnswers;
+          }
+        }
+      }catch(e){}
+    }
+
+    function buildQuiz(){
+      quizEl.innerHTML = '';
+      QUIZ.forEach((item, idx)=>{
+        const q = document.createElement('div');
+        q.className = 'q';
+        const h = document.createElement('h4');
+        h.textContent = (idx+1)+') '+item.q;
+        q.appendChild(h);
+
+        const choices = document.createElement('div');
+        choices.className = 'choices';
+        item.choices.forEach((c, ci)=>{
+          const label = document.createElement('label');
+          label.className = 'choice';
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'quiz-'+idx;
+          input.value = String(ci);
+          if(state.quizAnswers[idx] === ci) input.checked = true;
+          input.addEventListener('change', ()=>{ state.quizAnswers[idx] = ci; saveState(); });
+          const span = document.createElement('span');
+          span.textContent = c;
+          label.appendChild(input); label.appendChild(span);
+          choices.appendChild(label);
+        });
+        q.appendChild(choices);
+        quizEl.appendChild(q);
+      });
+    }
+
+    // Navigation helpers
+    function goToPracticeQuiz(){
+      if(!quizEl.children.length){ buildQuiz(); }
+      showScreen(quizScreen);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Controls
+    nextBtn.addEventListener('click', ()=>{
+      if(state.current >= PAGE_CONTENT.length - 1){
+        goToPracticeQuiz();
+      } else {
+        goTo(state.current+1);
+      }
+    });
+    prevBtn.addEventListener('click', ()=>goTo(state.current-1));
+
+    document.addEventListener('keydown', (e)=>{
+      if(menuScreen.classList.contains('active')){
+        if(e.key === 'ArrowRight'){
+          if(state.current >= PAGE_CONTENT.length - 1){ goToPracticeQuiz(); }
+          else { goTo(state.current+1); }
+        }
+        if(e.key === 'ArrowLeft'){ goTo(state.current-1); }
+      }
+    });
+
+    let startX = null;
+    slidesEl.addEventListener('touchstart', (e)=>{ startX = e.touches[0].clientX; }, {passive:true});
+    slidesEl.addEventListener('touchend', (e)=>{
+      if(startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if(Math.abs(dx) > 50){
+        if(dx < 0){
+          if(state.current >= PAGE_CONTENT.length - 1){ goToPracticeQuiz(); }
+          else { goTo(state.current+1); }
+        } else {
+          goTo(state.current-1);
+        }
+      }
+      startX = null;
+    }, {passive:true});
+
+    // Screen switches
+    startBtn.addEventListener('click', ()=>{
+      showScreen(menuScreen);
+      buildMenu();
+      buildSlides();
+      goTo(0);
+    });
+    resumeBtn.addEventListener('click', ()=>{
+      showScreen(menuScreen);
+      buildMenu();
+      buildSlides();
+      updateActive();
+    });
+    backToWelcomeBtn.addEventListener('click', ()=>{
+      showScreen(welcomeScreen);
+    });
+    goToFirstBtn.addEventListener('click', ()=>{
+      showScreen(menuScreen);
+      goTo(0);
+    });
+
+    // Practice Quiz grading and outcomes
+    submitQuizBtn.addEventListener('click', ()=>{
+      let correct = 0, answered = 0;
+      for(let i=0;i<QUIZ.length;i++){
+        const sel = state.quizAnswers[i];
+        if(sel !== null){ answered++; }
+        if(sel === QUIZ[i].a){ correct++; }
+      }
+      const pct = Math.round(100 * correct / QUIZ.length);
+      quizScoreEl.textContent = 'Score: '+correct+'/'+QUIZ.length+' ('+pct+'%)';
+      quizScoreEl.style.display = 'inline-flex';
+      retryQuizBtn.style.display = 'inline-flex';
+
+      // Show only the appropriate outcome
+      const passed = pct >= 80;
+      celebration.style.display = passed ? 'block' : 'none';
+      encouragement.style.display = passed ? 'none' : 'block';
+
+      if(answered < QUIZ.length){
+        alert('You answered '+answered+'/'+QUIZ.length+'. Please complete all questions for best results.');
+      }
+      saveState();
+    });
+
+    retryQuizBtn.addEventListener('click', ()=>{
+      if(confirm('Clear your Practice Quiz answers and try again?')){
+        state.quizAnswers = Array(QUIZ.length).fill(null);
+        saveState();
+        buildQuiz();
+        quizScoreEl.style.display = 'none';
+        celebration.style.display = 'none';
+        encouragement.style.display = 'none';
+        retryQuizBtn.style.display = 'none';
+      }
+    });
+
+    // Outcome actions
+    reviewLessonsBtn.addEventListener('click', ()=>{
+      showScreen(menuScreen);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    retakeQuizBtn.addEventListener('click', ()=>{
+      state.quizAnswers = Array(QUIZ.length).fill(null);
+      saveState();
+      buildQuiz();
+      quizScoreEl.style.display = 'none';
+      celebration.style.display = 'none';
+      retryQuizBtn.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    reviewFromEncourageBtn.addEventListener('click', ()=>{
+      showScreen(menuScreen);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    retakeFromEncourageBtn.addEventListener('click', ()=>{
+      state.quizAnswers = Array(QUIZ.length).fill(null);
+      saveState();
+      buildQuiz();
+      quizScoreEl.style.display = 'none';
+      encouragement.style.display = 'none';
+      retryQuizBtn.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Initialize
+    (function init(){
+      try{
+        const raw = localStorage.getItem('labSafetyState');
+        if(raw){
+          const data = JSON.parse(raw);
+          if(data){
+            if(typeof data.current === 'number') state.current = data.current;
+            if(data.answers) state.answers = data.answers;
+            if(Array.isArray(data.quizAnswers) && data.quizAnswers.length === QUIZ.length){
+              state.quizAnswers = data.quizAnswers;
+            }
+          }
+          resumeBtn.style.display = 'inline-flex';
+        }
+      }catch(e){}
+      buildQuiz();
+      updateProgress();
+    })();
+  </script>
+
+
+</body></html>
